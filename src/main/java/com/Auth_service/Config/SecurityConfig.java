@@ -1,5 +1,6 @@
 package com.Auth_service.Config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -8,10 +9,20 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.Arrays;
 import java.util.List;
 
 @Configuration
 public class SecurityConfig {
+      private final List<String> allowedOrigins;
+
+  public SecurityConfig(
+      @Value ("${app.cors.allowed-origins}") String allowedOriginsCsv) {
+    this.allowedOrigins = Arrays.stream(allowedOriginsCsv.split(","))
+        .map(String::trim)
+        .filter(s -> !s.isEmpty())
+        .toList();
+  }
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -37,7 +48,7 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         // Exact UI origin; add others if needed (e.g., http://127.0.0.1:3030)
-        config.setAllowedOrigins(List.of("http://localhost:3030"));
+        config.setAllowedOrigins(allowedOrigins);
 
         // Methods your API supports
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));

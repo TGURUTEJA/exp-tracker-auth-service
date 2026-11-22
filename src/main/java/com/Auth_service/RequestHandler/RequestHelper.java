@@ -4,6 +4,7 @@ package com.Auth_service.RequestHandler;
 import com.Auth_service.pojo.*;
 import com.nimbusds.jwt.JWTParser;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
@@ -15,17 +16,18 @@ import org.springframework.stereotype.Component;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 
 
 @Component
 @RequiredArgsConstructor
 public class RequestHelper {
+
+    @Value ("${app.frontend-login-url}")
+    private String frontendLoginUrl;
 
     private final JwtEncoder jwtEncoder;
 
@@ -162,7 +164,7 @@ public class RequestHelper {
                                 "<div class=\"card\">" +
                                 "<h1>Notification</h1>" +
                                 "<p>" + message + "</p>" +
-                                "<a href=\"http://localhost:3030/login\" class=\"btn\">Go Home</a>" +
+                                "<a href=\"" + frontendLoginUrl + "\" class=\"btn\">Go Home</a>" +
                                 "</div>" +
                                 "</body>" +
                                 "</html>"

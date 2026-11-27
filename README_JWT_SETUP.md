@@ -1,5 +1,7 @@
 for # 🔐 JWT Auto-Refresh Postman Setup - Complete Package
 
+> Workspace architecture and current feature notes: [project map](../project-structure.md), [account changes](../account-change.md), and [change log](../change-log.md). This guide remains focused on JWT/Postman setup.
+
 All files for automatic JWT expiry checking and refresh are ready!
 
 ---
